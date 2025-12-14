@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware Shop - Billing System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hardware Shop - Quotation/Billing</h1>
+            <nav>
+                <a href="index.html" class="active">Billing</a>
+                <a href="manage-items.html">Manage Items</a>
+                <a href="sales-report.html">Sales Report</a>
+            </nav>
+        </header>
+
+        <div class="billing-section">
+            <div class="cart-section">
+                <div class="customer-section">
+                    <div class="form-group">
+                        <label for="customer-name">Customer Name:</label>
+                        <input type="text" id="customer-name" placeholder="Enter customer name" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Customer Phone:</label>
+                        <input type="tel" id="customer-phone" placeholder="Enter phone number" class="form-input">
+                    </div>
+                </div>
+                <h2>Quotation Items</h2>
+                <div id="cart-items"></div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="labour-section">
+                        <label for="labour">Labour/Model Erection:</label>
+                        <input type="number" id="labour" placeholder="Enter amount" min="0" step="0.01">
+                    </div>
+                    <div class="summary-row total">
+                        <span>Final Total:</span>
+                        <span id="final-total">₹0.00</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button onclick="printBill()" class="btn btn-print">Print Bill</button>
+                    <button onclick="clearCart()" class="btn btn-clear">Clear Cart</button>
+                    <button onclick="showQRCode()" class="btn btn-pay">Pay Now (QR Code)</button>
+                </div>
+            </div>
+
+            <div class="items-section">
+                <h2>Add Items to Quotation</h2>
+                <div id="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQRModal()">&times;</span>
+            <h2>Scan to Pay</h2>
+            <div id="qr-code-container">
+                <img src="images/qR.jpg" alt="QR Code" id="qr-image">
+                <p>Amount: ₹<span id="qr-amount">0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html> 

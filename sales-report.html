@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report - Hardware Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Monthly Sales Report</h1>
+            <nav>
+                <a href="index.html">Billing</a>
+                <a href="manage-items.html">Manage Items</a>
+                <a href="sales-report.html" class="active">Sales Report</a>
+            </nav>
+        </header>
+
+        <div class="report-section">
+            <div class="filter-section">
+                <label for="month-select">Select Month:</label>
+                <input type="month" id="month-select">
+                <button onclick="loadReport()" class="btn btn-primary">Load Report</button>
+                <button onclick="exportReport()" class="btn btn-export">Export to CSV</button>
+            </div>
+
+            <div class="report-summary">
+                <div class="summary-card">
+                    <h3>Total Sales</h3>
+                    <p id="total-sales">₹0.00</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Bills</h3>
+                    <p id="total-bills">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Average Bill</h3>
+                    <p id="avg-bill">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="report-table">
+                <table id="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Bill No.</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                            <th>Items</th>
+                            <th>Subtotal</th>
+                            <th>Labour</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Details Modal -->
+    <div id="bill-modal" class="modal">
+        <div class="modal-content bill-modal-content">
+            <span class="close" onclick="closeBillModal()">&times;</span>
+            <h2>Bill Details</h2>
+            <div id="bill-details"></div>
+        </div>
+    </div>
+
+    <script src="js/sales.js"></script>
+</body>
+</html>

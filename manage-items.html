@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Items - Hardware Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Manage Items</h1>
+            <nav>
+                <a href="index.html">Billing</a>
+                <a href="manage-items.html" class="active">Manage Items</a>
+                <a href="sales-report.html">Sales Report</a>
+            </nav>
+        </header>
+
+        <div class="manage-section">
+            <div class="add-item-form">
+                <h2>Add New Item</h2>
+                <form id="add-item-form">
+                    <div class="form-group">
+                        <label for="item-name">Item Name:</label>
+                        <input type="text" id="item-name" list="item-suggestions" placeholder="Enter item name or select from list" required>
+                        <datalist id="item-suggestions">
+                            <option value="Motor Model">
+                            <option value="Pipe">
+                            <option value="Wire">
+                            <option value="Bore Clamp">
+                            <option value="Bore Dummy">
+                            <option value="Adaptor">
+                            <option value="NRV">
+                            <option value="Tap">
+                            <option value="Rope">
+                            <option value="Bend">
+                            <option value="Coupling">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-price">Price:</label>
+                        <input type="number" id="item-price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-type">Calculation Type:</label>
+                        <select id="item-type" required>
+                            <option value="direct">Direct Price (Motor Model)</option>
+                            <option value="quantity">Quantity × Price (Pipe, Wire, etc.)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Item</button>
+                </form>
+            </div>
+
+            <div class="items-list-section">
+                <h2>Existing Items</h2>
+                <div id="items-table"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/items.js"></script>
+</body>
+</html>
